@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversario ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&family=Great+Vibes&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── Background ── */
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(255,150,180,0.35) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 75%, rgba(220,60,90,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(255,200,220,0.15) 0%, transparent 70%),
+        linear-gradient(150deg, #fce8f0 0%, #fdd5e4 30%, #fce0ec 60%, #f9cfe0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Floating petals ── */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -60px;
+      opacity: 0;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(200,60,90,0.2));
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.9; }
+      80%  { opacity: 0.6; }
+      100% { transform: translateY(110vh) rotate(420deg) scale(0.8); opacity: 0; }
+    }
+
+    /* ── Scene ── */
+    .scene {
+      position: relative;
+      z-index: 1;
+      width: min(700px, 95vw);
+      padding: 2.5rem 1rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #ffffff;
+      border-radius: 3px;
+      padding: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 7vw, 4rem);
+      box-shadow:
+        0 4px 6px rgba(180,50,80,0.06),
+        0 12px 40px rgba(180,50,80,0.12),
+        0 30px 80px rgba(180,50,80,0.10),
+        0 0 0 1px rgba(220,120,150,0.15);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 1.4s cubic-bezier(.22,.68,0,1.2) both;
+    }
+
+    /* Watermark heart */
+    .card::before {
+      content: '♡';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 38vw;
+      color: rgba(220,100,130,0.032);
+      pointer-events: none;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Corner ornaments */
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(200,100,130,0.12);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── Corner roses ── */
+    .corner {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.4;
+      color: #c8405e;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .corner.tl { top: 18px; left: 18px; transform: rotate(-10deg); }
+    .corner.tr { top: 18px; right: 18px; transform: rotate(10deg) scaleX(-1); }
+    .corner.bl { bottom: 18px; left: 18px; transform: rotate(10deg); }
+    .corner.br { bottom: 18px; right: 18px; transform: rotate(-10deg) scaleX(-1); }
+
+    /* ── Top ornament ── */
+    .ornament {
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ornament .line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .ornament .hr {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200,80,110,0.4), transparent);
+    }
+
+    .ornament .deco-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #d4607a;
+      font-size: 0.75rem;
+    }
+
+    .ornament .heart-icon {
+      font-size: 0.9rem;
+      color: #cc3a58;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .ornament .dot {
+      font-size: 0.4rem;
+      color: rgba(200,80,110,0.5);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.4); color: #e63060; }
+    }
+
+    /* ── Date stamp ── */
+    .date-stamp {
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(180,70,100,0.55);
+      margin-bottom: 1.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Headline ── */
+    .headline {
+      text-align: center;
+      margin-bottom: 2.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .headline .pre {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+      color: rgba(180,70,100,0.65);
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .headline h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.6rem, 8vw, 4.2rem);
+      color: #2a0d18;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+    }
+
+    .headline h1 em {
+      font-style: italic;
+      font-weight: 300;
+      background: linear-gradient(135deg, #c0003c 0%, #e8406a 50%, #c0003c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Sub ornament under title */
+    .sub-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .sub-ornament span {
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      color: rgba(180,60,90,0.4);
+    }
+    .sub-ornament .dot-line {
+      width: 30px;
+      height: 1px;
+      background: rgba(200,80,110,0.3);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 1.8rem 0;
+      position: relative;
+      z-index: 1;
+    }
+    .divider .d-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200,80,110,0.25), transparent);
+    }
+    .divider .d-icon {
+      font-size: 0.8rem;
+      color: rgba(180,60,90,0.5);
+    }
+
+    /* ── Body text ── */
+    .body-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.08rem, 2.8vw, 1.22rem);
+      color: #3d1a26;
+      line-height: 2;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+
+    .body-text p {
+      margin-bottom: 1.4rem;
+    }
+
+    .body-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .body-text .highlight {
+      font-style: italic;
+      color: #b8003a;
+      font-weight: 400;
+    }
+
+    /* ── Mystery date ── */
+    .mystery-box {
+      margin: 2.4rem 0;
+      border-radius: 3px;
+      padding: 2rem 2.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, #b0002e 0%, #cc003a 40%, #9a0028 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 8px 30px rgba(160,0,40,0.3),
+        0 2px 8px rgba(160,0,40,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+      z-index: 1;
+    }
+
+    /* Shine effect */
+    .mystery-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      transform: skewX(-20deg);
+      animation: shine 4s ease-in-out infinite;
+    }
+
+    @keyframes shine {
+      0%, 100% { left: -60%; }
+      50%       { left: 120%; }
+    }
+
+    /* Inner border */
+    .mystery-box::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .mystery-box .mystery-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,190,210,0.75);
+      margin-bottom: 0.9rem;
+      display: block;
+    }
+
+    .mystery-box .mystery-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 7vw, 3.2rem);
+      font-weight: 300;
+      color: #ffffff;
+      letter-spacing: 0.14em;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+
+    .mystery-box .mystery-hearts {
+      margin: 0.6rem 0 0.4rem;
+      font-size: 0.85rem;
+      color: rgba(255,180,200,0.7);
+      letter-spacing: 0.4em;
+    }
+
+    .mystery-box .mystery-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(255,210,225,0.85);
+    }
+
+    /* ── Signature ── */
+    .signature {
+      margin-top: 2.4rem;
+      text-align: right;
+      position: relative;
+      z-index: 1;
+    }
+
+    .signature .closing {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(140,50,80,0.65);
+      margin-bottom: 0.3rem;
+    }
+
+    .signature .name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.2rem, 6vw, 3rem);
+      color: #b0003a;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Seal ── */
+    .seal {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .seal-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(180,50,80,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      background: radial-gradient(circle, rgba(255,210,225,0.5) 0%, rgba(255,240,248,0.3) 100%);
+      animation: pulse 3s ease-in-out infinite;
+      box-shadow: 0 0 20px rgba(200,60,90,0.12);
+      color: #cc3055;
+    }
+
+    /* ── Bottom ornament ── */
+    .bottom-ornament {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: rgba(180,70,100,0.3);
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating petals -->
+  <div class="petals" id="petals"></div>
+
+  <div class="scene">
+    <div class="card">
+
+      <!-- Corner roses -->
+      <span class="corner tl">❧</span>
+      <span class="corner tr">❧</span>
+      <span class="corner bl">❧</span>
+      <span class="corner br">❧</span>
+
+      <!-- Top ornament -->
+      <div class="ornament">
+        <div class="line">
+          <span class="hr"></span>
+          <div class="deco-row">
+            <span class="dot">✦</span>
+            <span class="heart-icon">♡</span>
+            <span class="dot">✦</span>
+          </div>
+          <span class="hr"></span>
+        </div>
+      </div>
+
+<!-- Date stamp -->
+<div class="date-stamp">03-04-2020</div>
+
+<!-- Headline -->
+<div class="headline">
+  <span class="pre">Para mi princesita hermosa</span>
+  <h1>Feliz<br /><em>Aniversario</em></h1>
+  <div class="sub-ornament">
+    <span class="dot-line"></span>
+    <span>✦ · ✦</span>
+    <span class="dot-line"></span>
+  </div>
+</div>
+
+<!-- Body -->
+<div class="body-text">
+  <p>
+    Alunita hermosa,
+  </p>
+  <p>
+    Hoy cumplimos un año más juntos. Un año lleno de aprendizajes, lecciones, risas, momentos difíciles, pero sobre todo, de muchísimo amor.  
+    Aunque estemos lejos, quiero que sepas que, incluso siendo olvidadizo con las fechas, hoy más que nunca soy consciente de lo feliz y lo importante que puede ser una buena mujer en la vida de un hombre.
+  </p>
+  <p>
+    Estoy profundamente agradecido con Dios por haberte puesto en mi camino.  
+    Aunque todos los días me haces una falta enorme, no dejo de pensar en el momento de volver a estar juntos y poder amarnos como locos.  
+    Gracias por la mujer que eres, por el hombre en el que me has convertido y por permitirme soñar con nuestra vida juntos.
+  </p>
+  <p>
+    Ya casi es momento de volver a verte, de abrazarte, de besarte y de sentirte cerca de mí.  
+    Y como estoy tan <span class="highlight">feliz y emocionado</span>, quiero que estés lista para algo muy especial.  
+    Tengo algo preparado para nosotros, algo pensado con todo el amor del mundo.
+  </p>
+  <p>
+    Guarda esta fecha en tu Google Calendar:
+  </p>
+</div>
+
+<div class="divider">
+  <span class="d-line"></span>
+  <span class="d-icon">✿</span>
+  <span class="d-icon">♡</span>
+  <span class="d-icon">✿</span>
+  <span class="d-line"></span>
+</div>
+
+<!-- Mystery date -->
+<div class="mystery-box">
+  <span class="mystery-label">✦ &nbsp; Una cita muy especial &nbsp; ✦</span>
+  <div class="mystery-date">18 · abril · 2026</div>
+  <div class="mystery-hearts">♡ &nbsp; ♡ &nbsp; ♡</div>
+  <div class="mystery-note">2:30 p. m. en la puerta de nuestro hogar</div>
+</div>
+
+<!-- Continue body -->
+<div class="body-text">
+  <p>
+    Sabes que me encanta sorprenderte, así que no puedo decirte más por ahora.  
+    Solo quiero que estés lista, que vengas con esa sonrisa que me enamora y que confíes en mí.
+  </p>
+
+  <p>
+    Para el inicio prepara un outfit con el que te sientas comoda, para la noche, un outfit mas bonito y elegante.
+    Lleva vestido de baño por si acaso, y lo mas importante, dejate llevar y amar. 
+  </p>
+
+  <p>
+    Feliz aniversario, mi amor.<br />
+    <span class="highlight">Te extraño más de lo que imaginas.</span>
+  </p>
+</div>
+
+<!-- Signature -->
+<div class="signature">
+  <div class="closing">Con amor,</div>
+  <div class="name">Santi</div>
+</div>
+
+      <!-- Seal -->
+      <div class="seal">
+        <div class="seal-circle">♡</div>
+      </div>
+
+      <!-- Bottom ornament -->
+      <div class="bottom-ornament">· · ·</div>
+
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('petals');
+    const symbols = ['♡', '✿', '❀', '❁', '✦', '·', '˚'];
+    const colors  = [
+      '#e83060', '#ff6b95', '#ffaac5', '#ff4477',
+      '#ffffff', '#ffd0e0', '#ff8fb0', '#cc2050'
+    ];
+
+    for (let i = 0; i < 40; i++) {
+      const el = document.createElement('span');
+      el.className = 'petal';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (0.5 + Math.random() * 1.1) + 'rem';
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.animationDuration = (9 + Math.random() * 16) + 's';
+      el.style.animationDelay    = (Math.random() * 14) + 's';
+      container.appendChild(el);
+    }
+  </script>
+
+</body>
+</html>
